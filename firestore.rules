@@ -16,8 +16,8 @@ service cloud.firestore {
  match /items/{i} {
  allow read: if member(f);
  allow create: if member(f) && request.resource.data.author == request.auth.uid && request.resource.data.role == (mom(f) ? 'mom' : 'child');
- allow update: if member(f) && request.resource.data.author == resource.data.author && request.resource.data.role == resource.data.role && (mom(f) || resource.data.author == request.auth.uid || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done','completedAt','request']));
- allow delete: if member(f) && (mom(f) || resource.data.author == request.auth.uid);
+ allow update: if member(f) && (mom(f) || (request.resource.data.kind == resource.data.kind && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['baseDeleted','baseInactive']))) && request.resource.data.author == resource.data.author && request.resource.data.role == resource.data.role && (mom(f) || resource.data.author == request.auth.uid || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done','completedAt','request']));
+ allow delete: if member(f) && (mom(f) || (resource.data.author == request.auth.uid && resource.data.kind != 'task'));
  }
  }
  match /invites/{code} {

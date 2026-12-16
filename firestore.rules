@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+ function signed(){return request.auth != null;}
+ function family(f){return get(/databases/$(database)/documents/families/$(f));}
+ function mom(f){return signed() && family(f).data.owner == request.auth.uid;}
+ function member(f){return signed() && (mom(f) || exists(/databases/$(database)/documents/families/$(f)/members/$(request.auth.uid)));}
+ match /families/{f} {
+ allow create: if signed() && request.auth.token.firebase.sign_in_provider == 'password' && request.resource.data.keys().hasOnly(['owner']) && request.resource.data.owner == request.auth.uid;
+ allow get: if member(f);
+ match /members/{u} {
+ allow get: if signed() && (u == request.auth.uid || mom(f));
+ allow create: if signed() && u == request.auth.uid && request.resource.data.keys().hasOnly(['code']) && request.resource.data.code is string && get(/databases/$(database)/documents/invites/$(request.resource.data.code)).data.family == f;
+ allow delete: if mom(f);
+ }
+ match /items/{i} {
+ allow read: if member(f);
+ allow create: if member(f) && request.resource.data.author == request.auth.uid && request.resource.data.role == (mom(f) ? 'mom' : 'child');
+ allow update: if member(f) && request.resource.data.author == resource.data.author && request.resource.data.role == resource.data.role && (mom(f) || resource.data.author == request.auth.uid || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done','completedAt','request']));
+ allow delete: if member(f) && (mom(f) || resource.data.author == request.auth.uid);
+ }
+ }
+ match /invites/{code} {
+ allow get: if signed();
+ allow create: if signed() && mom(request.resource.data.family) && request.resource.data.keys().hasOnly(['family']);
+ allow delete: if mom(resource.data.family);
+ }
+ match /profiles/{u} {
+ allow read, write: if signed() && request.auth.uid == u;
+ }
+ }
+}

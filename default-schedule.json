@@ -1,0 +1,130 @@
+{
+  "schema": "elins-day-base-v1",
+  "from": "2026-12-16",
+  "to": "2027-12-31",
+  "rules": [
+    {
+      "id": "dyb",
+      "title": "DYB",
+      "category": "영어",
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "start": "16:00",
+      "end": "18:00"
+    },
+    {
+      "id": "math-weekday",
+      "title": "늘푸른",
+      "category": "수학",
+      "days": [
+        2,
+        4
+      ],
+      "start": "16:10",
+      "end": "18:25"
+    },
+    {
+      "id": "math-sat",
+      "title": "늘푸른",
+      "category": "수학",
+      "days": [
+        6
+      ],
+      "start": "09:20",
+      "end": "12:00"
+    },
+    {
+      "id": "hanuri",
+      "title": "한우리",
+      "category": "독서·논술",
+      "days": [
+        1
+      ],
+      "start": "19:30",
+      "end": "20:30"
+    },
+    {
+      "id": "math-extra-weekday-0",
+      "title": "늘푸른 특강",
+      "category": "수학",
+      "days": [
+        2,
+        4
+      ],
+      "start": "14:00",
+      "end": "16:00",
+      "from": "2027-01-09",
+      "to": "2027-01-23"
+    },
+    {
+      "id": "math-extra-sat-0",
+      "title": "늘푸른 특강",
+      "category": "수학",
+      "days": [
+        6
+      ],
+      "start": "13:05",
+      "end": "15:15",
+      "from": "2027-01-09",
+      "to": "2027-01-23"
+    },
+    {
+      "id": "math-extra-weekday-1",
+      "title": "늘푸른 특강",
+      "category": "수학",
+      "days": [
+        2,
+        4
+      ],
+      "start": "14:00",
+      "end": "16:00",
+      "from": "2027-02-11",
+      "to": "2027-02-27"
+    },
+    {
+      "id": "math-extra-sat-1",
+      "title": "늘푸른 특강",
+      "category": "수학",
+      "days": [
+        6
+      ],
+      "start": "13:05",
+      "end": "15:15",
+      "from": "2027-02-11",
+      "to": "2027-02-27"
+    }
+  ],
+  "extensions": [
+    {
+      "rule": "dyb",
+      "from": "2027-01-11",
+      "to": "2027-01-28",
+      "days": [
+        1,
+        3
+      ],
+      "end": "19:00"
+    },
+    {
+      "rule": "dyb",
+      "from": "2027-02-15",
+      "to": "2027-02-26",
+      "days": [
+        1,
+        3
+      ],
+      "end": "19:00"
+    }
+  ],
+  "exclusions": [
+    {
+      "from": "2027-01-09",
+      "start": "12:00",
+      "to": "2027-01-24",
+      "reason": "뉴질랜드 여행"
+    }
+  ]
+}
